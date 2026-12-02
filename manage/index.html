@@ -1524,7 +1524,7 @@ async function removeStaffMemberAdmin(name){
   if(!confirm(`Remove ${name} completely?\n\nThey will lose app access and all future scheduled shifts will be removed. Historical timesheets/reports will be kept.`)) return;
   const st=document.getElementById('staffAdminStatus'); st.className='status'; st.textContent='Removing…';
   try{
-    STAFF=STAFF.filter(n=>n!==name); delete staffPins[name]; delete DEFAULT_DATA[name]; delete DATA[name];
+    STAFF=STAFF.filter(n=>n!==name); delete staffPins[name]; delete STAFF_DISPLAY_NAMES[name]; delete DEFAULT_DATA[name]; delete DATA[name];
     await setDoc(doc(db,'rota','staff_list'),{names:STAFF,displayNames:STAFF_DISPLAY_NAMES});
     await setDoc(doc(db,'staff_pins','all'),staffPins);
     await setDoc(doc(db,'rota','shifts'),{json:JSON.stringify(DEFAULT_DATA)});
@@ -2662,6 +2662,7 @@ async function removeStaffMember(name){
 
   STAFF = STAFF.filter(n => n !== name);
   delete staffPins[name];
+  delete STAFF_DISPLAY_NAMES[name];
 
   statusEl.className = 'status';
   statusEl.textContent = 'Removing…';
