@@ -1,6 +1,6 @@
 // Shift Fordham staff service worker.
 // Network-first/no asset cache: Firestore data must remain live.
-const CACHE_NAME = 'fordham-staff-v7-month-navigation';
+const CACHE_NAME = 'fordham-staff-v8-live-staff-names';
 
 self.addEventListener('install', () => {
   // Do not skip waiting automatically. The app shows
